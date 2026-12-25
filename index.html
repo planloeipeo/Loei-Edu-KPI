@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Loei Edu KPI | รายงานผลตัวชี้วัด แผนพัฒนาการศึกษาจังหวัดเลย</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#16243a;--mute:#56657a;--line:#d5dde7;--soft:#f1f5fa;--bg:#fff;--blue:#1b64be;--deep:#0e3d7e;--ok:#006c10;--okbg:#e5f5e8;--warn:#7a4b00;--warnbg:#fff3d6;--bad:#a82021;--badbg:#fdeaea;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;font:400 16px/1.6 Sarabun,"TH Sarabun New",Tahoma,sans-serif;color:var(--ink);background:var(--bg)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #84b9f3;outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{background:var(--deep);color:#fff}
+header .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;justify-content:space-between;padding-top:12px;padding-bottom:0}
+.brand{font-weight:700;font-size:18px;line-height:1.35;padding-bottom:10px}
+.brand small{display:block;font-weight:400;font-size:14px;color:#cce3fd}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{color:#cce3fd;text-decoration:none;padding:9px 14px 11px;border-radius:6px 6px 0 0}
+nav a:hover{color:#fff}
+nav a[aria-current]{background:var(--bg);color:var(--deep);font-weight:700}
+main.wrap{padding-top:26px;padding-bottom:90px;min-height:70vh}
+h1{font-size:26px;line-height:1.35;margin:0 0 4px;text-wrap:balance}
+h2{font-size:18px;line-height:1.45;margin:0}
+p{margin:0 0 10px;max-width:75ch}
+.mute{color:var(--mute)} .small{font-size:14px}
+.btn{border:1px solid var(--line);background:#fff;border-radius:6px;padding:8px 16px;min-height:42px;font-weight:600}
+.btn:hover{border-color:var(--blue);color:var(--blue)}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}.btn.pri:hover{background:var(--deep)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.link{border:0;background:none;color:var(--blue);padding:4px 0;text-decoration:underline;text-underline-offset:3px}
+.banner{padding:10px 14px;border-radius:6px;background:var(--soft);margin:0 0 18px}
+.banner.warn{background:var(--warnbg);color:var(--warn)}.banner.bad{background:var(--badbg);color:var(--bad)}
+.ags{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px;margin-top:20px}
+.ag{display:flex;flex-direction:column;text-align:left;border:1px solid var(--line);background:#fff;border-radius:8px;padding:14px 16px}
+.ag:hover{border-color:var(--blue);background:var(--soft)}
+.ag b{font-size:18px}.ag .small{flex:1;line-height:1.45;color:var(--mute)}
+.prog{height:6px;background:#e3eaf2;border-radius:3px;margin-top:12px;overflow:hidden}.prog i{display:block;height:100%;background:var(--blue)}
+label{font-weight:600;display:block;margin:0 0 4px}
+input,select,textarea{width:100%;border:1px solid #9fb0c4;border-radius:6px;padding:8px 11px;background:#fff;min-height:42px}
+input:disabled{background:var(--soft);border-color:var(--line)}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;max-width:760px;margin:18px 0}
+.head{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:flex-end;margin-bottom:18px}
+.kpi{border-top:1px solid var(--line);padding:20px 0}
+.kpi-h{display:grid;grid-template-columns:44px 1fr auto;gap:4px 12px;align-items:start}
+.no{font-size:22px;font-weight:700;color:var(--blue);line-height:1.3}
+.pill{display:inline-block;border-radius:20px;padding:2px 11px;font-size:14px;font-weight:600;background:var(--soft);color:var(--mute);white-space:nowrap}
+.pill.ok{background:var(--okbg);color:var(--ok)}.pill.wait{background:#e1eefc;color:var(--deep)}.pill.back{background:var(--badbg);color:var(--bad)}
+.flags{margin:10px 0 0 56px;padding:9px 14px 9px 32px;background:var(--warnbg);color:var(--warn);border-radius:6px;font-size:15px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0 56px;align-items:center}
+.scroll{overflow-x:auto;margin:12px 0 0;border:1px solid var(--line);border-radius:8px}
+.kpi .scroll{margin-left:56px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+tr:last-child>*{border-bottom:0}
+thead th{background:var(--soft);font-size:14px;line-height:1.35;vertical-align:bottom}
+td.v{min-width:128px}tbody th{min-width:112px}
+.pct{font-weight:700}.cnt{display:block;font-size:13.5px;color:var(--mute);line-height:1.4}
+.bar{display:block;height:5px;border-radius:0 3px 3px 0;background:#e3eaf2;margin:3px 0}.bar i{display:block;height:100%;background:#257de0;border-radius:0 3px 3px 0}
+.chg{font-size:13px;color:var(--deep);display:block}
+.cell{display:block;width:100%;text-align:left;border:0;background:none;padding:4px 6px;margin:-4px -6px;border-radius:5px}
+.cell:hover{background:#e1eefc}
+.mx th:first-child,.mx td:first-child{position:sticky;left:0;background:#fff;z-index:1;min-width:158px;border-right:1px solid var(--line)}
+.mx thead th:first-child{background:var(--soft)}
+.mx td.m{padding:2px;min-width:86px;text-align:center}
+.mx td.m button{width:100%;min-height:44px;border:0;border-radius:4px;padding:4px;font-weight:600;font-size:15px}
+.mx td.m button:hover{box-shadow:inset 0 0 0 2px var(--deep)}
+.mx td.m .none{background:var(--soft);color:var(--mute);font-weight:400;font-size:14px}
+.mx tr.grp>*{color:var(--mute)}
+.mx thead button{border:0;background:none;padding:0;text-align:left;font-weight:600;font-size:14px;line-height:1.35}
+.mx thead button:hover{color:var(--blue);text-decoration:underline}
+.mx thead button b{display:block;color:var(--blue);font-size:16px}
+.tools{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:flex-end;margin:0 0 14px}
+.tools>div{min-width:0}.tools select{width:auto;max-width:100%;min-width:220px}
+.seg{display:inline-flex;border:1px solid #9fb0c4;border-radius:6px;overflow:hidden;flex-wrap:wrap}
+.seg button{border:0;background:#fff;padding:8px 15px;min-height:40px}.seg button+button{border-left:1px solid #9fb0c4}
+.seg button[aria-pressed=true]{background:var(--blue);color:#fff;font-weight:600}
+.stats{display:flex;flex-wrap:wrap;gap:10px 40px;margin:14px 0 22px}.stats div{line-height:1.35}.stats b{font-size:26px;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute);margin-top:12px;align-items:center}
+.ramp{display:inline-flex;vertical-align:middle;margin:0 6px}.ramp i{width:26px;height:14px}
+fieldset{border:1px solid var(--line);border-radius:8px;margin:0 0 18px;padding:6px 18px 16px;min-width:0}legend{font-weight:700;font-size:18px;padding:0 6px}
+.yr{display:grid;grid-template-columns:88px 190px 1fr 1fr 120px;gap:8px 14px;align-items:start;padding:12px 0;border-bottom:1px solid var(--line)}
+.yr:last-child{border:0}.yr label{font-size:14px;font-weight:400;color:var(--mute);margin:0}
+.yr .y{font-weight:700;padding-top:28px}.yr .res{padding-top:28px;font-weight:700}
+.yr .was{grid-column:2/-1;font-size:14px;color:var(--mute);margin:0}.yr .msg{grid-column:2/-1;font-size:14px;color:var(--warn);margin:0}
+.yr.ro{grid-template-columns:88px 1fr}.yr.ro .y{padding:0}
+.yr.dirty{box-shadow:inset 4px 0 0 var(--blue);padding-left:12px}
+.save{position:sticky;bottom:0;background:#fff;border-top:1px solid var(--line);padding:12px 0;display:flex;flex-wrap:wrap;gap:12px;align-items:center;z-index:3}
+dialog{border:0;border-radius:10px;padding:0;width:min(720px,calc(100vw - 24px));max-height:88vh;color:inherit;box-shadow:0 20px 60px rgba(14,40,80,.35)}
+dialog::backdrop{background:rgba(14,30,55,.5)}
+.dlg{padding:22px 24px}.dlg .foot{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
+.dy{display:grid;grid-template-columns:52px 1fr minmax(150px,auto);gap:12px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}
+.dy .bar{height:12px;margin:0}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 20px;border-radius:8px;z-index:20;max-width:92vw}
+.busy{position:fixed;inset:0;background:rgba(255,255,255,.72);display:grid;place-items:center;z-index:30;font-weight:600}
+[hidden]{display:none!important}
+@media(max-width:720px){.kpi .scroll,.flags,.acts{margin-left:0}.kpi-h{grid-template-columns:34px 1fr}.kpi-h .pill{grid-column:2;justify-self:start}
+.yr{grid-template-columns:1fr 1fr}.yr .y,.yr .md{grid-column:1/-1;padding:0}.yr .res{grid-column:1/-1;padding:0}.yr .was,.yr .msg{grid-column:1/-1}.yr.ro{grid-template-columns:60px 1fr}.yr.ro .y{grid-column:auto}
+h1{font-size:22px}.dy{grid-template-columns:44px 1fr}.dy>:last-child{grid-column:2}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="brand">Loei Edu KPI<small>ระบบรายงานผลตัวชี้วัด แผนพัฒนาการศึกษาจังหวัดเลย พ.ศ. 2566–2569</small></div>
+<nav aria-label="เมนูหลัก"><a href="#/">รายงานผล</a><a href="#/dash">แดชบอร์ด</a><a href="#/admin">สำหรับ ศธจ.เลย</a></nav></div></header>
+<main class="wrap" id="app" tabindex="-1"><p>กำลังโหลดข้อมูล…</p></main>
+<dialog id="dlg" aria-labelledby="dlgt"></dialog>
+<div id="toast" class="toast" role="status" hidden></div>
+<div id="busy" class="busy" role="status" hidden>กำลังบันทึก กรุณารอสักครู่…</div>
+<script src="config.js"></script>
+<script>
+(function(){
+'use strict';
+var DEMO=typeof window.doPost==='function';
+var YS=[2566,2567,2568,2569],ED=[2567,2568,2569],CNT=6;
+var D=null,app=el('app'),dlg=el('dlg'),dirty=false,dash={v:'all',y:2569,ind:1,ag:''},adm={code:'',f:'wait'},opener=null;
+function el(i){return document.getElementById(i)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return'&#'+c.charCodeAt(0)+';'})}
+function nf(n){return Number(n).toLocaleString('en-US',{maximumFractionDigits:2})}
+function ss(k,v){try{if(v===undefined)return JSON.parse(sessionStorage.getItem(k));sessionStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
+function toast(t){var x=el('toast');x.textContent=t;x.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(function(){x.hidden=true},4500)}
+
+/* ---------- ติดต่อหลังบ้าน ---------- */
+async function api(q){
+  var r;
+  if(DEMO){r=JSON.parse(window.doPost({postData:{contents:JSON.stringify(q)}}).s)}
+  else{
+    if(!window.API_URL)throw new Error('ยังไม่ได้ใส่ลิงก์หลังบ้านในไฟล์ config.js');
+    var c=new AbortController(),t=setTimeout(function(){c.abort()},45000),res;
+    try{res=await fetch(window.API_URL,{method:'POST',body:JSON.stringify(q),signal:c.signal});r=JSON.parse(await res.text())}
+    catch(e){throw new Error('เชื่อมต่อระบบไม่สำเร็จ กรุณาตรวจอินเทอร์เน็ตแล้วลองใหม่ หากบันทึกค้างอยู่ ให้โหลดหน้าใหม่เพื่อตรวจว่าบันทึกแล้วหรือไม่')}
+    finally{clearTimeout(t)}
+  }
+  if(!r.ok)throw new Error(r.error||'เกิดข้อผิดพลาด');
+  return r;
+}
+async function busy(fn){el('busy').hidden=false;try{return await fn()}finally{el('busy').hidden=true}}
+function put(r){
+  D=r;D.idx={};D.st={};
+  r.rows.forEach(function(x){var o={a:x[0],i:x[1],it:x[2],y:x[3],t:x[4],d:x[5],p:x[6],x:x[7],u:x[8],old:x[9]};var k=o.a+'|'+o.i;(D.idx[k]=D.idx[k]||[]).push(o)});
+  r.status.forEach(function(s){D.st[s[0]+'|'+s[1]]={s:s[2],rev:s[3],t:s[4],note:s[5]}});
+}
+function rows(a,i){return D.idx[a+'|'+i]||[]}
+function ag(id){return D.agencies.concat(D.groups).find(function(x){return x.id===id})}
+function ind(n){return D.indicators.find(function(x){return x.no===+n})}
+function items(rs){var o=[];rs.forEach(function(r){if(o.indexOf(r.it)<0)o.push(r.it)});return o}
+function done(s){return /ยืนยันแล้ว|รอตรวจรับ|ตรวจรับแล้ว/.test(s)}
+function nDone(a){return D.indicators.filter(function(i){return done(D.st[a+'|'+i.no].s)}).length}
+function pill(s){return'<span class="pill '+(/รอ/.test(s)?'wait':/ส่งกลับ/.test(s)?'back':done(s)?'ok':'')+'">'+esc(s)+'</span>'}
+function ts(t){if(!t)return'';var m=String(t).match(/(\d+)-(\d+)-(\d+) (\d+:\d+)/);return m?(+m[3])+'/'+(+m[2])+'/'+(+m[1]+543)+' '+m[4]+' น.':t}
+function has(r){return r.t!==''||r.d!==''||r.p!==''||r.x==='มี'||r.x==='ไม่มี'}
+function count(r){
+  if(r.t!==''&&r.d!=='')return nf(r.d)+' จาก '+nf(r.t)+' '+r.u;
+  if(r.d!=='')return nf(r.d)+' '+r.u;
+  if(r.t!=='')return'ทั้งหมด '+nf(r.t)+' '+r.u;
+  return'';
+}
+function oldText(o,u){return count({t:o[0],d:o[1],u:u})+(o[2]!==''?' ('+nf(o[2])+'%)':'')||o[3]}
+
+/* จุดที่ระบบขอให้ตรวจ */
+function rowFlags(r){
+  var f=[],n='ปี '+r.y+(r.it?' '+r.it:'')+': ';
+  if(r.y<2567)return f;
+  if(r.t!==''&&r.d!==''){
+    if(r.d>r.t)f.push(n+'ผล '+nf(r.d)+' มากกว่าจำนวนทั้งหมด '+nf(r.t));
+    else if(r.p!==''&&Math.abs(r.d/r.t*100-r.p)>.5)f.push(n+'รายงานร้อยละ '+nf(r.p)+' แต่คำนวณจากจำนวนได้ร้อยละ '+nf(Math.round(r.d/r.t*1e4)/100));
+    else if(r.d===0&&r.i!==CNT)f.push(n+'ผลเป็น 0');
+  }else if(r.x==='ไม่ระบุผล')f.push(n+'มีจำนวนทั้งหมดแต่ไม่ระบุผล');
+  return f;
+}
+function flags(a,i){
+  var f=(D.notes[a+'|'+i]||[]).slice(),rs=rows(a,i);
+  rs.forEach(function(r){f=f.concat(rowFlags(r))});
+  var miss=ED.filter(function(y){return rs.some(function(r){return r.y===y&&!has(r)})});
+  if(miss.length)f.push('ยังไม่มีข้อมูลครบในปี '+miss.join(', '));
+  return f;
+}
+
+/* ช่องแสดงผลหนึ่งปี */
+function val(r){
+  if(!r)return'<span class="mute">–</span>';
+  var h='';
+  if(r.p!=='')h+='<span class="pct">'+nf(r.p)+'%</span><span class="bar"><i style="width:'+Math.min(100,r.p)+'%"></i></span>';
+  else if(r.x)h+='<span class="'+(has(r)?'pct':'mute')+'">'+esc(r.x)+'</span>';
+  var c=count(r);if(c)h+='<span class="cnt">'+esc(c)+'</span>';
+  if(r.old)h+='<span class="chg">✎ เดิม '+esc(oldText(r.old,r.u))+'</span>';
+  return h;
+}
+function yearTable(a,i,click){
+  var rs=rows(a,i);
+  return items(rs).map(function(it){
+    return'<tr>'+(it||click?'<th scope="row">'+esc(it||'ผลการดำเนินงาน')+'</th>':'<th scope="row">ผลการดำเนินงาน</th>')+YS.map(function(y){
+      return'<td class="v">'+val(rs.find(function(r){return r.it===it&&r.y===y}))+'</td>'}).join('')+'</tr>'}).join('');
+}
+var YH=YS.map(function(y){return'<th scope="col">ปี '+y+'</th>'}).join('');
+function openBar(){
+  var h='';
+  if(DEMO)h+='<div class="banner warn">ไฟล์ตัวอย่างสำหรับทดลองใช้ ข้อมูลที่บันทึกจะหายเมื่อปิดหรือโหลดหน้าใหม่ รหัสหน้า ศธจ.เลย ของตัวอย่างคือ demo1234de</div>';
+  if(!D.open)h+='<div class="banner bad">ปิดรับข้อมูลแล้ว ดูข้อมูลได้แต่แก้ไขไม่ได้ หากต้องการแก้ไขกรุณาติดต่อ ศธจ.เลย</div>';
+  else if(D.deadline)h+='<div class="banner">กำหนดส่งข้อมูล: <b>'+esc(D.deadline)+'</b></div>';
+  return h;
+}
+
+/* ---------- หน้าเลือกหน่วยงาน ---------- */
+function vHome(){
+  app.innerHTML=openBar()+'<h1>เลือกหน่วยงานของท่าน</h1><p class="mute">ตรวจผลการดำเนินงานปี 2567–2569 จำนวน '+D.indicators.length+' ตัวชี้วัด แล้วเลือกยืนยันตามเดิมหรือแก้ไข</p><div class="ags">'+
+  D.agencies.map(function(a){var n=nDone(a.id),T=D.indicators.length;return'<button class="ag" data-go="#/a/'+a.id+'"><b>'+esc(a.s)+'</b><span class="small">'+esc(a.n)+'</span><span class="prog" aria-hidden="true"><i style="width:'+n/T*100+'%"></i></span><span class="small" style="margin-top:5px">'+(n===T?'✓ ตรวจครบแล้ว':'ตรวจแล้ว '+n+' จาก '+T+' ตัวชี้วัด')+'</span></button>'}).join('')+'</div>';
+}
+
+/* ---------- ผู้กรอกข้อมูล ---------- */
+function reporter(a){var r=ss('reporter');return r&&r.agency===a?r:null}
+function vReporter(a,A){
+  var r=ss('reporter')||{};if(r.agency!==a)r={name:r.name,position:r.position,phone:r.phone,org:A.n};
+  function f(k,l,x){return'<div><label for="r_'+k+'">'+l+'</label><input id="r_'+k+'" name="'+k+'" required maxlength="150" value="'+esc(r[k]||'')+'" '+x+'></div>'}
+  app.innerHTML=openBar()+'<button class="link" data-go="#/">← เปลี่ยนหน่วยงาน</button><h1>ผู้กรอกข้อมูลของ '+esc(A.s)+'</h1><p>ท่านกำลังรายงานในนาม <b>'+esc(A.n)+'</b> หากไม่ใช่หน่วยงานของท่าน กรุณากลับไปเลือกใหม่</p><form id="rf"><div class="form">'+
+  f('name','ชื่อ-สกุล','autocomplete="name"')+f('position','ตำแหน่ง','autocomplete="organization-title"')+f('org','สังกัด','')+f('phone','เบอร์โทรติดต่อ','type="tel" autocomplete="tel" pattern="[0-9 +,.\\-]{9,30}" title="กรอกเบอร์โทรอย่างน้อย 9 หลัก"')+
+  '</div><p class="small mute">สำนักงานศึกษาธิการจังหวัดเลยใช้ข้อมูลนี้เพื่อติดต่อสอบถามเกี่ยวกับการรายงานผลเท่านั้น และไม่แสดงให้หน่วยงานอื่นเห็น</p><button class="btn pri">ไปหน้าตัวชี้วัด</button></form>';
+  el('rf').onsubmit=function(e){e.preventDefault();var o={agency:a};new FormData(this).forEach(function(v,k){o[k]=v.trim()});if(!o.name||!o.position||!o.org||!o.phone)return toast('กรุณากรอกให้ครบทุกช่อง');ss('reporter',o);vAgency(a)};
+}
+
+/* ---------- หน้าตัวชี้วัดของหน่วยงาน ---------- */
+function vAgency(a){
+  var A=D.agencies.find(function(x){return x.id===a});if(!A)return go('#/');
+  var R=reporter(a);if(!R)return vReporter(a,A);
+  var n=nDone(a),T=D.indicators.length;
+  app.innerHTML=openBar()+'<button class="link" data-go="#/">← เปลี่ยนหน่วยงาน</button><div class="head"><div><h1>'+esc(A.n)+'</h1><span class="mute">ผู้กรอก: '+esc(R.name)+' ('+esc(R.position)+')</span> <button class="link" id="chg">แก้ไขข้อมูลผู้กรอก</button></div><div style="min-width:210px"><b>'+(n===T?'✓ ตรวจครบแล้ว':'ตรวจแล้ว '+n+' จาก '+T+' ตัวชี้วัด')+'</b><div class="prog" style="margin-top:4px"><i style="width:'+n/T*100+'%"></i></div></div></div>'+
+  D.indicators.map(function(i){
+    var s=D.st[a+'|'+i.no],f=done(s.s)?[]:flags(a,i.no),lock=!D.open||s.s==='ตรวจรับแล้ว';
+    return'<section class="kpi" id="k'+i.no+'"><div class="kpi-h"><span class="no">'+i.no+'</span><div><h2>'+esc(i.s)+'</h2><span class="small mute">'+esc(i.n)+'</span></div>'+pill(s.s)+'</div>'+
+    (s.s==='ส่งกลับแก้ไข'?'<p class="banner bad" style="margin:10px 0 0 0"><b>ศธจ.เลย ขอให้แก้ไข:</b> '+esc(s.note)+'</p>':'')+
+    '<div class="scroll"><table><thead><tr><th scope="col">รายการ</th>'+YH+'</tr></thead><tbody>'+yearTable(a,i.no)+'</tbody></table></div>'+
+    (f.length?'<ul class="flags">'+f.map(function(x){return'<li>'+esc(x)+'</li>'}).join('')+'</ul>':'')+
+    (lock?(s.s==='ตรวจรับแล้ว'?'<p class="acts small mute">ศธจ.เลย ตรวจรับแล้ว หากต้องการแก้ไขกรุณาติดต่อ ศธจ.เลย</p>':''):
+    '<div class="acts"><button class="btn'+(done(s.s)?'':' pri')+'" data-ok="'+i.no+'">ยืนยันตามเดิม</button><button class="btn" data-go="#/a/'+a+'/'+i.no+'">แก้ไข</button>'+(s.t?'<span class="small mute">บันทึกล่าสุด '+esc(ts(s.t))+'</span>':'')+'</div>')+'</section>'}).join('');
+  el('chg').onclick=function(){vReporter(a,A)};
+  app.querySelectorAll('[data-ok]').forEach(function(b){b.onclick=function(){confirmOld(a,+b.dataset.ok)}});
+}
+function confirmOld(a,i){
+  var edited=rows(a,i).some(function(r){return r.old}),f=edited?[]:flags(a,i);
+  open('<h2 id="dlgt">ยืนยันตัวชี้วัดที่ '+i+' ตามเดิม</h2><p>'+(edited?'ตัวชี้วัดนี้เคยแก้ไขไว้ หากยืนยันตามเดิม ค่าที่แก้จะกลับเป็นค่าในรายงานเดิม':'ใช้ผลการดำเนินงานปี 2567–2569 ตามที่แสดงอยู่')+'</p>'+
+  (f.length?'<p><b>จุดที่ควรตรวจก่อนยืนยัน</b></p><ul>'+f.map(function(x){return'<li>'+esc(x)+'</li>'}).join('')+'</ul>':'')+
+  '<div class="foot"><button class="btn" data-close>ยกเลิก</button><button class="btn pri" id="yes">ยืนยันตามเดิม</button></div>');
+  el('yes').onclick=function(){send(a,i,{mode:'confirm',reason:''},this)};
+}
+async function send(a,i,o,btn){
+  if(btn)btn.disabled=true;
+  try{
+    var r=await busy(function(){return api(Object.assign({action:'save',agency:a,ind:i,rev:D.st[a+'|'+i].rev,reporter:reporter(a)},o))});
+    put(r);dirty=false;if(dlg.open)dlg.close();
+    toast('บันทึกตัวชี้วัดที่ '+i+' แล้ว แดชบอร์ดอัปเดตเรียบร้อย');
+    if(location.hash==='#/a/'+a)vAgency(a);else go('#/a/'+a);
+    setTimeout(function(){var k=el('k'+i);if(k)k.scrollIntoView({block:'start'})},60);
+  }catch(e){if(btn)btn.disabled=false;alertBox(e.message)}
+}
+function alertBox(m){open('<h2 id="dlgt">ดำเนินการไม่สำเร็จ</h2><p>'+esc(m)+'</p><div class="foot"><button class="btn" id="rl">โหลดข้อมูลใหม่</button><button class="btn pri" data-close>ปิด</button></div>');
+  el('rl').onclick=async function(){if(dirty&&!confirm('ข้อมูลที่กรอกค้างไว้จะหาย ต้องการโหลดใหม่หรือไม่'))return;dirty=false;dlg.close();await load();route()}}
+
+/* ---------- หน้าแก้ไขรายปี ---------- */
+function modeOf(r){return r.x==='มี'&&r.i!==CNT?'มี':r.x==='ไม่มี'&&r.i!==CNT?'ไม่มี':r.x==='ไม่มีข้อมูล'?'ไม่มีข้อมูล':r.x&&r.d===''&&r.t===''?'keep':'num'}
+function vEdit(a,i){
+  var A=ag(a),I=ind(i),s=D.st[a+'|'+i];
+  if(!A||!I||!s)return go('#/');
+  if(!reporter(a)||!D.open||s.s==='ตรวจรับแล้ว')return go('#/a/'+a);
+  var rs=rows(a,i),cells=[];
+  var body=items(rs).filter(function(it){return rs.some(function(r){return r.it===it&&r.y>2566})}).map(function(it){
+    return'<fieldset><legend>'+esc(it||'ผลการดำเนินงาน')+'</legend>'+YS.map(function(y){
+      var r=rs.find(function(x){return x.it===it&&x.y===y});if(!r)return'';
+      if(y<2567)return'<div class="yr ro"><span class="y">ปี '+y+'</span><span>'+esc([r.p!==''?nf(r.p)+'%':r.x,count(r)].filter(Boolean).join(' · '))+' <span class="mute small">(ดูอย่างเดียว)</span></span></div>';
+      var n=cells.push(r)-1,m=modeOf(r),id='c'+n;
+      function op(v,t){return'<option value="'+v+'"'+(m===v?' selected':'')+'>'+t+'</option>'}
+      return'<div class="yr" id="'+id+'"><span class="y">ปี '+y+'</span><div class="md"><label for="'+id+'m">รูปแบบผล</label><select id="'+id+'m" data-c="'+n+'">'+(m==='keep'?op('keep',esc(r.x)):'')+op('num',i===CNT?'ระบุจำนวนผลงาน':'ระบุจำนวน')+(i===CNT?'':op('มี','มีการดำเนินการ')+op('ไม่มี','ไม่มีการดำเนินการ'))+op('ไม่มีข้อมูล','ไม่มีข้อมูล')+'</select></div>'+
+      (i===CNT?'<span></span>':'<div><label for="'+id+'t">ทั้งหมด ('+esc(r.u)+')</label><input id="'+id+'t" data-c="'+n+'" inputmode="numeric" value="'+esc(r.t)+'"></div>')+
+      '<div><label for="'+id+'d">'+(i===CNT?'จำนวนผลงาน':'ดำเนินการได้')+' ('+esc(r.u)+')</label><input id="'+id+'d" data-c="'+n+'" inputmode="numeric" value="'+esc(r.d)+'"></div><span class="res" id="'+id+'r"></span>'+
+      '<p class="was">ค่าที่รายงานไว้: '+esc(r.old?oldText(r.old,r.u):[count(r),r.p!==''?'ร้อยละ '+nf(r.p):r.x].filter(Boolean).join(' · '))+'</p><p class="msg" id="'+id+'w" role="status" hidden></p></div>'}).join('')+'</fieldset>'}).join('');
+  var f=flags(a,i);
+  app.innerHTML='<button class="link" data-go="#/a/'+a+'">← กลับหน้าตัวชี้วัด</button><h1>แก้ไขตัวชี้วัดที่ '+i+' '+esc(I.s)+'</h1><p class="mute">'+esc(A.n)+'<br>'+esc(I.n)+'</p>'+
+  (s.s==='ส่งกลับแก้ไข'?'<p class="banner bad"><b>ศธจ.เลย ขอให้แก้ไข:</b> '+esc(s.note)+'</p>':'')+
+  (f.length?'<ul class="flags" style="margin:0 0 20px">'+f.map(function(x){return'<li>'+esc(x)+'</li>'}).join('')+'</ul>':'')+
+  '<form id="ef" novalidate>'+body+'<label for="why">แหล่งข้อมูลหรือเหตุผลที่แก้ไข (จำเป็น)</label><textarea id="why" rows="3" maxlength="500" placeholder="เช่น ข้อมูล DMC ณ 10 มิ.ย. 2567 หรือ รายงานเดิมพิมพ์ผิด"></textarea><div class="save"><button class="btn pri" id="sv" disabled>บันทึก</button><button type="button" class="btn" data-go="#/a/'+a+'">ยกเลิก</button><span id="nch" class="mute">ยังไม่มีการแก้ไข</span></div></form>';
+  function clean(v){v=String(v).replace(/[๐-๙]/g,function(c){return'๐๑๒๓๔๕๖๗๘๙'.indexOf(c)}).replace(/[,\s]/g,'');return v}
+  function read(n){var r=cells[n],id='c'+n,te=el(id+'t');return{r:r,mode:el(id+'m').value,total:te?clean(te.value):'',done:clean(el(id+'d').value)}}
+  function changed(c){var m=modeOf(c.r);if(c.mode!==m)return true;return m==='num'&&(c.total!==String(i===CNT?'':c.r.t)||c.done!==String(c.r.d))}
+  function check(c){
+    if(c.mode!=='num')return'';
+    if(!/^\d*$/.test(c.total)||!/^\d*$/.test(c.done))return'!กรอกเป็นเลขจำนวนเต็มเท่านั้น';
+    if(c.done==='')return'!กรอกจำนวนที่ดำเนินการได้';
+    if(i===CNT)return'';
+    if(!+c.total)return'!กรอกจำนวนทั้งหมดมากกว่า 0 หรือเลือก ไม่มีข้อมูล';
+    if(+c.done>+c.total)return'จำนวนที่ดำเนินการได้มากกว่าจำนวนทั้งหมด กรุณาตรวจอีกครั้ง';
+    return'';
+  }
+  function upd(){
+    var k=0;
+    cells.forEach(function(r,n){
+      var c=read(n),ch=changed(c),w=ch?check(c):'',num=c.mode==='num',id='c'+n;
+      if(ch)k++;
+      if(el(id+'t'))el(id+'t').disabled=!num;el(id+'d').disabled=!num;
+      el(id).classList.toggle('dirty',ch);
+      el(id+'r').textContent=num&&i!==CNT&&/^\d+$/.test(c.total)&&/^\d+$/.test(c.done)&&+c.total?'ร้อยละ '+nf(Math.round(c.done/c.total*1e4)/100):'';
+      el(id+'w').hidden=!w;el(id+'w').textContent=w.replace('!','');
+    });
+    dirty=k>0;el('sv').disabled=!k;el('nch').textContent=k?'แก้ไข '+k+' ช่อง':'ยังไม่มีการแก้ไข';
+  }
+  el('ef').oninput=upd;el('ef').onchange=upd;upd();dirty=false;
+  el('ef').onsubmit=function(e){
+    e.preventDefault();
+    var cs=cells.map(function(_,n){var c=read(n);c.n=n;return c}).filter(changed);
+    var bad=cs.find(function(c){return check(c)[0]==='!'});
+    if(bad){(el('c'+bad.n+(bad.done===''||i===CNT?'d':'t'))).focus();return toast(check(bad).slice(1))}
+    var why=el('why').value.trim();if(!why){el('why').focus();return toast('กรุณาระบุแหล่งข้อมูลหรือเหตุผลที่แก้ไข')}
+    var over=cs.filter(function(c){return check(c)});
+    if(over.length&&!confirm('มี '+over.length+' ช่องที่ผลมากกว่าจำนวนทั้งหมด ยืนยันที่จะบันทึกหรือไม่'))return;
+    send(a,i,{mode:'edit',reason:why,values:cs.map(function(c){return{item:c.r.it,year:c.r.y,mode:c.mode,total:c.total,done:c.done}})},el('sv'));
+  };
+}
+
+/* ---------- แดชบอร์ด (ดูอย่างเดียว) ---------- */
+var RAMP=['#e4f0fd','#cce3fd','#b6d5f8','#9dc8f7','#84b9f3','#6aabf1'];
+function shade(p){return RAMP[Math.min(5,Math.floor(Math.min(100,p)/100*5.001))]}
+function sum(a,i,y){
+  var rs=rows(a,i).filter(function(r){return r.y===y});
+  var ps=rs.filter(function(r){return r.p!==''}).map(function(r){return r.p});
+  if(i===CNT&&y>2566){var c=rs.filter(function(r){return r.d!==''});return c.length?{t:nf(c.reduce(function(s,r){return s+r.d},0))+' ชิ้น'}:null}
+  if(ps.length){var lo=Math.min.apply(0,ps),hi=Math.max.apply(0,ps),f=function(x){return nf(Math.round(x*10)/10)};return{t:f(lo)===f(hi)?f(lo):f(lo)+'–'+f(hi),p:lo}}
+  var x=rs.find(function(r){return r.x==='มี'||r.x==='ไม่มี'});return x?{t:x.x}:null;
+}
+function vDash(){
+  var tot=D.agencies.length*D.indicators.length,ok=0,ed=0,full=0;
+  D.agencies.forEach(function(a){var n=nDone(a.id);ok+=n;if(n===D.indicators.length)full++;D.indicators.forEach(function(i){if(rows(a.id,i.no).some(function(r){return r.old}))ed++})});
+  if(!dash.ag)dash.ag=D.agencies[0].id;
+  function seg(v,t){return'<button data-v="'+v+'" aria-pressed="'+(dash.v===v)+'">'+t+'</button>'}
+  var h=openBar()+'<h1>แดชบอร์ดผลการดำเนินงาน</h1><p class="mute">ทุกหน่วยงานดูได้ กดที่ผลเพื่อดูจำนวนที่รายงานในแต่ละปี หน้านี้แก้ไขข้อมูลไม่ได้</p>'+
+  '<div class="stats"><div><b>'+full+' / '+D.agencies.length+'</b>หน่วยงานตรวจครบแล้ว</div><div><b>'+ok+' / '+tot+'</b>ตัวชี้วัดที่ส่งผลตรวจแล้ว</div><div><b>'+ed+'</b>ตัวชี้วัดที่มีการแก้ไข</div></div>'+
+  '<div class="tools"><div><label>มุมมอง</label><div class="seg" role="group" aria-label="มุมมอง">'+seg('all','ทุกตัวชี้วัด')+seg('ind','รายตัวชี้วัด')+seg('ag','รายหน่วยงาน')+'</div></div>';
+  if(dash.v==='all')h+='<div><label>ปี</label><div class="seg" role="group" aria-label="ปี">'+YS.map(function(y){return'<button data-y="'+y+'" aria-pressed="'+(dash.y===y)+'">'+y+'</button>'}).join('')+'</div></div>';
+  if(dash.v==='ind')h+='<div><label for="di">ตัวชี้วัด</label><select id="di">'+D.indicators.map(function(i){return'<option value="'+i.no+'"'+(i.no===dash.ind?' selected':'')+'>'+i.no+'. '+esc(i.s)+'</option>'}).join('')+'</select></div>';
+  if(dash.v==='ag')h+='<div><label for="da">หน่วยงาน</label><select id="da">'+D.agencies.concat(D.groups).map(function(a){return'<option value="'+a.id+'"'+(a.id===dash.ag?' selected':'')+'>'+esc(a.s)+'</option>'}).join('')+'</select></div>';
+  h+='<button class="btn" id="rf">โหลดข้อมูลล่าสุด</button></div>';
+  var all=D.agencies.concat(D.groups.map(function(g){return Object.assign({g:1},g)}));
+  if(dash.v==='all'){
+    h+='<div class="scroll"><table class="mx"><thead><tr><th scope="col">หน่วยงาน</th>'+D.indicators.map(function(i){return'<th scope="col"><button data-i="'+i.no+'" title="'+esc(i.n)+'"><b>'+i.no+'</b>'+esc(i.s)+'</button></th>'}).join('')+'<th scope="col">ตรวจแล้ว</th></tr></thead><tbody>'+
+    all.map(function(a){return'<tr'+(a.g?' class="grp"':'')+'><th scope="row">'+esc(a.s)+'</th>'+D.indicators.map(function(i){var s=sum(a.id,i.no,dash.y),l=esc(a.s+' ตัวชี้วัดที่ '+i.no);
+      return'<td class="m">'+(s?'<button data-d="'+a.id+'|'+i.no+'" aria-label="'+l+' '+esc(s.t)+'" style="background:'+(s.p==null?'#f1f5fa':shade(s.p))+'">'+esc(s.t)+(s.p>100?' ⚠':'')+'</button>':'<button class="none" data-d="'+a.id+'|'+i.no+'" aria-label="'+l+' ไม่มีข้อมูล">–</button>')+'</td>'}).join('')+'<td>'+(a.g?'':nDone(a.id)+'/'+D.indicators.length)+'</td></tr>'}).join('')+'</tbody></table></div>'+
+    '<div class="legend"><span>ร้อยละ 0<span class="ramp">'+RAMP.slice(0,6).map(function(c){return'<i style="background:'+c+'"></i>'}).join('')+'</span>100</span><span>– ไม่มีข้อมูล</span><span>⚠ ผลเกินร้อยละ 100</span><span>ช่วงตัวเลข เช่น 56.6–60.1 คือค่าต่ำสุดและสูงสุดของรายการย่อย</span><span>ตัวชี้วัดที่ 6 นับเป็นจำนวนผลงาน</span></div>'+
+    (dash.y===2566?'<p class="small mute" style="margin-top:8px">ปี 2566 หลายตัวชี้วัดนับเป็นสถานศึกษา ขณะที่ปีต่อมานับเป็นผู้เรียนหรือครู จึงไม่ควรเปรียบเทียบกันโดยตรง</p>':'');
+  }else{
+    var list=dash.v==='ind'?all.map(function(a){return{a:a.id,i:dash.ind,l:a.s}}):D.indicators.map(function(i){return{a:dash.ag,i:i.no,l:i.no+'. '+i.s}});
+    if(dash.v==='ind')h+='<p><b>ตัวชี้วัดที่ '+dash.ind+'</b> '+esc(ind(dash.ind).n)+'</p>';else h+='<p><b>'+esc(ag(dash.ag).n)+'</b></p>';
+    h+='<div class="scroll"><table class="mx"><thead><tr><th scope="col">'+(dash.v==='ind'?'หน่วยงาน':'ตัวชี้วัด')+'</th><th scope="col">รายการ</th>'+YH+'<th scope="col">สถานะ</th></tr></thead><tbody>'+
+    list.map(function(x){var rs=rows(x.a,x.i),its=items(rs);if(!its.length)return'';var s=D.st[x.a+'|'+x.i];
+      return its.map(function(it,k){return'<tr>'+(k?'':'<th scope="rowgroup" rowspan="'+its.length+'">'+esc(x.l)+'</th>')+'<td>'+esc(it||'–')+'</td>'+YS.map(function(y){var r=rs.find(function(q){return q.it===it&&q.y===y});return'<td class="v">'+(r?'<button class="cell" data-d="'+x.a+'|'+x.i+'">'+val(r)+'</button>':val(r))+'</td>'}).join('')+(k?'':'<td rowspan="'+its.length+'">'+(s?pill(s.s):'<span class="small mute">ดูอย่างเดียว</span>')+'</td>')+'</tr>'}).join('')}).join('')+'</tbody></table></div>';
+  }
+  app.innerHTML=h;
+  app.querySelectorAll('[data-v]').forEach(function(b){b.onclick=function(){dash.v=b.dataset.v;vDash()}});
+  app.querySelectorAll('[data-y]').forEach(function(b){b.onclick=function(){dash.y=+b.dataset.y;vDash()}});
+  app.querySelectorAll('[data-i]').forEach(function(b){b.onclick=function(){dash.v='ind';dash.ind=+b.dataset.i;vDash()}});
+  app.querySelectorAll('[data-d]').forEach(function(b){b.onclick=function(){var p=b.dataset.d.split('|');detail(p[0],+p[1])}});
+  if(el('di'))el('di').onchange=function(){dash.ind=+this.value;vDash()};
+  if(el('da'))el('da').onchange=function(){dash.ag=this.value;vDash()};
+  el('rf').onclick=async function(){this.disabled=true;await load();vDash();toast('โหลดข้อมูลล่าสุดแล้ว')};
+}
+function detail(a,i){
+  var rs=rows(a,i),s=D.st[a+'|'+i],us=[];
+  rs.forEach(function(r){if(has(r)&&us.indexOf(r.u)<0)us.push(r.u)});
+  open('<h2 id="dlgt">'+esc(ag(a).s)+' · ตัวชี้วัดที่ '+i+' '+esc(ind(i).s)+'</h2><p class="small mute">'+esc(ind(i).n)+'</p>'+(s?pill(s.s)+(s.t?' <span class="small mute">'+esc(ts(s.t))+'</span>':''):'')+
+  (rs.length?items(rs).map(function(it){return'<h3 style="margin:16px 0 2px;font-size:16px">'+esc(it||'ผลการดำเนินงาน')+'</h3>'+YS.map(function(y){var r=rs.find(function(q){return q.it===it&&q.y===y});if(!r)return'';
+    return'<div class="dy"><b>'+y+'</b>'+(r.p!==''?'<span class="bar"><i style="width:'+Math.min(100,r.p)+'%"></i></span>':'<span></span>')+'<span><b>'+(r.p!==''?nf(r.p)+'%':esc(r.x))+'</b>'+(count(r)?'<span class="cnt">'+esc(count(r))+'</span>':'')+(r.old?'<span class="chg">✎ เดิม '+esc(oldText(r.old,r.u))+'</span>':'')+'</span></div>'}).join('')}).join(''):'<p>ไม่มีข้อมูลที่รายงาน</p>')+
+  (us.length>1?'<p class="small mute" style="margin-top:12px">หน่วยนับเปลี่ยนระหว่างปี ('+esc(us.join(' และ '))+') จึงไม่ควรเปรียบเทียบกันโดยตรง</p>':'')+'<div class="foot"><button class="btn pri" data-close>ปิด</button></div>');
+}
+
+/* ---------- สำหรับ ศธจ.เลย ---------- */
+async function vAdmin(){
+  if(!adm.code||!D.detail){
+    app.innerHTML=openBar()+'<h1>สำหรับ ศธจ.เลย</h1><p class="mute">ตรวจรับรายการที่แก้ไข ดูข้อมูลผู้กรอก และเปิดหรือปิดรับข้อมูล</p><form id="af" style="max-width:340px"><label for="ac">รหัส ศธจ.เลย</label><input id="ac" type="password" autocomplete="off" required><p style="margin-top:14px"><button class="btn pri">เข้าสู่หน้าตรวจรับ</button></p></form>';
+    el('af').onsubmit=async function(e){e.preventDefault();var c=el('ac').value.trim();try{var r=await busy(function(){return api({action:'admin',code:c})});adm.code=c;put(r);vAdmin()}catch(x){toast(x.message)}};
+    return;
+  }
+  var F={wait:['รอตรวจรับ',function(s){return/รอตรวจรับ/.test(s)}],back:['ส่งกลับแก้ไข',function(s){return/ส่งกลับ/.test(s)}],ok:['ยืนยันหรือตรวจรับแล้ว',function(s){return/ยืนยันแล้ว|ตรวจรับแล้ว/.test(s)}],none:['ยังไม่ตรวจสอบ',function(s){return/ยังไม่/.test(s)}]};
+  var L=D.detail.filter(function(d){return F[adm.f][1](D.st[d.agency+'|'+d.ind].s)});
+  app.innerHTML=openBar()+'<div class="head"><h1>ตรวจรับข้อมูล</h1><button class="btn" id="rf">โหลดข้อมูลล่าสุด</button></div><div class="tools"><div><label for="dl">กำหนดส่งที่แสดงบนหน้าเว็บ</label><input id="dl" maxlength="60" value="'+esc(D.deadline)+'" placeholder="เช่น 31 มกราคม 2570"></div><button class="btn" id="dls">บันทึกกำหนดส่ง</button><button class="btn" id="tg">'+(D.open?'ปิดรับข้อมูล':'เปิดรับข้อมูล')+'</button></div>'+
+  '<div class="seg" role="group" aria-label="สถานะ">'+Object.keys(F).map(function(k){var n=D.status.filter(function(s){return F[k][1](s[2])}).length;return'<button data-f="'+k+'" aria-pressed="'+(adm.f===k)+'">'+F[k][0]+' ('+n+')</button>'}).join('')+'</div>'+
+  (L.length?L.map(function(d){var s=D.st[d.agency+'|'+d.ind],ch=rows(d.agency,d.ind).filter(function(r){return r.old}),k=d.agency+'|'+d.ind;
+    return'<section class="kpi"><div class="kpi-h"><span class="no">'+d.ind+'</span><div><h2>'+esc(ag(d.agency).s)+' · '+esc(ind(d.ind).s)+'</h2>'+(d.name?'<span class="small">'+esc([d.name,d.position,d.org].join(' · '))+' · โทร. '+esc(d.phone)+' <span class="mute">'+esc(ts(d.time))+'</span></span>':'')+'</div>'+pill(s.s)+'</div>'+
+    (ch.length?'<div class="scroll"><table><thead><tr><th>รายการ</th><th>ปี</th><th>เดิม</th><th>แก้เป็น</th></tr></thead><tbody>'+ch.map(function(r){return'<tr><td>'+esc(r.it||'ผลการดำเนินงาน')+'</td><td>'+r.y+'</td><td>'+esc(oldText(r.old,r.u))+'</td><td><b>'+esc(oldText([r.t,r.d,r.p,r.x],r.u))+'</b></td></tr>'}).join('')+'</tbody></table></div>':'')+
+    (d.reason?'<p class="acts" style="margin-bottom:0">แหล่งข้อมูล/เหตุผล: '+esc(d.reason)+'</p>':'')+(s.note?'<p class="acts" style="margin-bottom:0">ความเห็น ศธจ.เลย: '+esc(s.note)+'</p>':'')+
+    (adm.f==='none'?'':'<div class="acts">'+(s.s==='แก้ไขแล้ว รอตรวจรับ'?'<button class="btn pri" data-a="'+k+'">ตรวจรับ</button>':'')+(s.s!=='ส่งกลับแก้ไข'?'<button class="btn" data-b="'+k+'">ส่งกลับแก้ไข</button>':'')+'<button class="btn" data-d="'+k+'">ดูผลทุกปี</button></div>')+'</section>'}).join(''):'<p style="margin-top:24px" class="mute">ไม่มีรายการในสถานะนี้</p>');
+  async function act(q,msg){try{var r=await busy(function(){return api(Object.assign({code:adm.code},q))});put(r);if(dlg.open)dlg.close();vAdmin();toast(msg)}catch(e){alertBox(e.message)}}
+  function rv(k,res,note){var p=k.split('|');return{action:'review',agency:p[0],ind:+p[1],rev:D.st[k].rev,result:res,note:note||''}}
+  app.querySelectorAll('[data-f]').forEach(function(b){b.onclick=function(){adm.f=b.dataset.f;vAdmin()}});
+  app.querySelectorAll('[data-a]').forEach(function(b){b.onclick=function(){act(rv(b.dataset.a,'accept'),'ตรวจรับแล้ว')}});
+  app.querySelectorAll('[data-d]').forEach(function(b){b.onclick=function(){var p=b.dataset.d.split('|');detail(p[0],+p[1])}});
+  app.querySelectorAll('[data-b]').forEach(function(b){b.onclick=function(){open('<h2 id="dlgt">ส่งกลับให้หน่วยงานแก้ไข</h2><label for="bn" style="margin-top:12px">สิ่งที่ต้องแก้ไข (หน่วยงานจะเห็นข้อความนี้)</label><textarea id="bn" rows="3" maxlength="300"></textarea><div class="foot"><button class="btn" data-close>ยกเลิก</button><button class="btn pri" id="yes">ส่งกลับ</button></div>');el('yes').onclick=function(){var n=el('bn').value.trim();if(!n)return toast('กรุณาระบุสิ่งที่ต้องแก้ไข');act(rv(b.dataset.b,'back',n),'ส่งกลับแล้ว')}}});
+  el('dls').onclick=function(){act({action:'conf',open:D.open,deadline:el('dl').value.trim()},'บันทึกกำหนดส่งแล้ว')};
+  el('tg').onclick=function(){act({action:'conf',open:!D.open,deadline:D.deadline},D.open?'ปิดรับข้อมูลแล้ว':'เปิดรับข้อมูลแล้ว')};
+  el('rf').onclick=function(){act({action:'admin'},'โหลดข้อมูลล่าสุดแล้ว')};
+}
+
+/* ---------- ทั่วไป ---------- */
+function open(h){opener=document.activeElement;dlg.innerHTML='<div class="dlg">'+h+'</div>';if(!dlg.open)dlg.showModal()}
+dlg.addEventListener('click',function(e){if(e.target===dlg||e.target.closest('[data-close]'))dlg.close()});
+dlg.addEventListener('close',function(){if(opener&&opener.isConnected)opener.focus()});
+function go(h){if(location.hash===h)route();else location.hash=h}
+app.addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
+var last=location.hash;
+function route(){
+  if(dirty&&location.hash!==last){if(!confirm('ยังไม่ได้บันทึกการแก้ไข ต้องการออกจากหน้านี้หรือไม่')){history.replaceState(null,'',last);return}dirty=false}
+  last=location.hash;if(dlg.open)dlg.close();
+  var p=(location.hash||'#/').slice(2).split('/');
+  var sec=p[0]==='dash'?'#/dash':p[0]==='admin'?'#/admin':'#/';
+  document.querySelectorAll('nav a').forEach(function(n){if(n.getAttribute('href')===sec)n.setAttribute('aria-current','page');else n.removeAttribute('aria-current')});
+  if(!D)return;
+  if(p[0]==='a'&&p[2])vEdit(p[1],+p[2]);else if(p[0]==='a')vAgency(p[1]);else if(p[0]==='dash')vDash();else if(p[0]==='admin')vAdmin();else vHome();
+  window.scrollTo(0,0);
+}
+async function load(){
+  try{var det=D&&D.detail;put(await api({action:'get'}));if(det)D.detail=null;return true}
+  catch(e){if(!D){app.innerHTML='<div class="banner bad">'+esc(e.message)+'</div><button class="btn" id="again">ลองอีกครั้ง</button>';el('again').onclick=function(){start()}}else toast(e.message);return false}
+}
+window.addEventListener('hashchange',route);
+window.addEventListener('beforeunload',function(e){if(dirty){e.preventDefault();e.returnValue=''}});
+setInterval(async function(){if(!document.hidden&&!DEMO&&D&&location.hash==='#/dash'&&!dlg.open&&(!document.activeElement||document.activeElement.tagName!=='SELECT')){var y=window.scrollY;if(await load()&&location.hash==='#/dash'&&!dlg.open){vDash();window.scrollTo(0,y)}}},120000);
+async function start(){if(await load())route()}
+start();
+})();
+</script>
+</body>
+</html>

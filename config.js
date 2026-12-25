@@ -1,0 +1,2 @@
+// วางลิงก์ Web app ที่ได้จาก Google Apps Script (ลงท้ายด้วย /exec) ระหว่างเครื่องหมายคำพูด
+window.API_URL = "https://script.google.com/macros/s/AKfycbx6zJxv1PYPV6oxJe_2yi21PiCwq56rFPyCTdqKC4gyA4r_DeFrsiQD8mwEHjOCHsYQ/exec";
